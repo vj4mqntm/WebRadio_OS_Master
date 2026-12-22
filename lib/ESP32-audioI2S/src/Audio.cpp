@@ -3389,6 +3389,7 @@ void Audio::loop() {
                 }
             case AUDIO_PLAYLISTDATA:
                 host = parsePlaylist_M3U8();
+                if (!m_f_running) break; // playlist was refused
                 if (host.valid()) { // host contains the next playlist URL
                     httpPrint(host.get());
                     m_dataMode = HTTP_RESPONSE_HEADER;
@@ -3883,6 +3884,7 @@ ps_ptr<char> Audio::parsePlaylist_M3U8() {
 
     uint32_t lines = m_playlistContent.size();
     bool     f_haveRedirection = false;
+    bool     f_endList = false;
 
     if (lines) {
         bool addNextLine = false;
@@ -3891,6 +3893,12 @@ ps_ptr<char> Audio::parsePlaylist_M3U8() {
         for (uint32_t i = 0; i < lines; i++) {
             // AUDIO_LOG_INFO("pl{} = {}", i, m_playlistContent[i].get());
             if (m_playlistContent[i].starts_with("#EXT-X-STREAM-INF:")) { f_haveRedirection = true; /*AUDIO_LOG_ERROR("we have a redirection");*/ }
+            if (m_playlistContent[i].starts_with("#EXT-X-ENDLIST")) f_endList = true;
+            if (m_playlistContent[i].starts_with("#EXT-X-MAP:")) {
+                AUDIO_LOG_ERROR("HLS with fMP4 segments (EXT-X-MAP) not supported");
+                stopSong();
+                return {};
+            }
             if (addNextLine) {
                 if (m_playlistContent[i].starts_with("#EXT-X-PROGRAM-DATE-TIME:")) continue; // skip this line
                 addNextLine = false;
@@ -3904,7 +3912,20 @@ ps_ptr<char> Audio::parsePlaylist_M3U8() {
         }
         if (!f_haveRedirection) {
             accomplish_m3u8_url();
-            prepare_first_m3u8_url(m_playlistBuff);
+            if (prepare_first_m3u8_url(m_playlistBuff) == 0 && !f_endList) {
+                size_t keep = 0;
+                float  seconds = 0;
+                if (m_linesWithEXTINF.size() == m_linesWithURL.size()) {
+                    for (size_t i = m_linesWithEXTINF.size(); i > 0 && (keep < 3 || seconds < 30.0f); i--) {
+                        seconds += strtof(m_linesWithEXTINF[i - 1].get() + 8, nullptr);
+                        keep++;
+                    }
+                } else {
+                    keep = m_linesWithURL.size();
+                }
+                while (m_linesWithURL.size() > keep) m_linesWithURL.pop_front();
+                if (m_linesWithEXTINF.size() > m_linesWithURL.size()) m_linesWithEXTINF.erase(m_linesWithEXTINF.begin(), m_linesWithEXTINF.end() - m_linesWithURL.size());
+            }
             m_playlistContent.clear();
         }
     }
