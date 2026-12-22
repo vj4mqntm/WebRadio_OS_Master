@@ -3841,7 +3841,7 @@ function appendToTerminal(text) {
         <div class="about-card">
             <h2>WebRadio OS v6.7 &mdash; ESP32-P4 Internet Radio</h2>
             <p style="margin: 4px 0;">
-                Standalone native One UI touch Internet Radio, SD/DLNA Media Player &amp; Weather Clock receiver customized for the Waveshare ESP32-P4 platform.
+                Standalone native Radio UI touch Internet Radio, SD/DLNA Media Player &amp; Weather Clock receiver customized for the Waveshare ESP32-P4 platform.
                 <br><strong>Version:</strong> <span style="color: #4ade80; font-weight: 700;">v6.7 (19 Dec 2026)</span>
                 &nbsp;&bull;&nbsp; <strong>Author:</strong> <strong style="color: #fbbf24;">Vijay Hibbare</strong>
                 &nbsp;&bull;&nbsp; <strong>Email:</strong> <a href="mailto:vijay_hibbare@yahoo.co.in">vijay_hibbare@yahoo.co.in</a>
@@ -3849,7 +3849,7 @@ function appendToTerminal(text) {
             <div class="about-specs">
                 <div><strong>MCU:</strong> ESP32-P4 Dual-Core 360 MHz + 32 MB PSRAM</div>
                 <div><strong>Display:</strong> 4.3&quot; MIPI-DSI ST7701 (800&times;480) + GT911 Touch</div>
-                <div><strong>GUI Engine:</strong> Native One UI (100% Legacy-Free)</div>
+                <div><strong>GUI Engine:</strong> Native Radio UI (100% Legacy-Free)</div>
                 <div><strong>Audio:</strong> ES8311 DAC, 3-Band EQ &amp; WAV Recorder (audioI2S)</div>
                 <div><strong>Storage:</strong> SDMMC 4-bit (<code>/Stations/</code>, <code>/Media/</code>, <code>/settings.json</code>, <code>/favourites.json</code>)</div>
                 <div><strong>Weather &amp; Sync:</strong> NTP + Open-Meteo Screensaver &amp; <a target="_blank" rel="noopener noreferrer" href="https://api.radio-browser.info/">Radio Browser API</a></div>

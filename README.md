@@ -1,6 +1,6 @@
 # WebRadio OS v6.5 — Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3
 
-A standalone, native One UI touch Internet Radio, SD/DLNA Media Player, Moving Weather Clock, and Audio Hub engineered for the **[Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3)** (4.3" 800×480 MIPI-DSI Capacitive Touch Display, ESP32-P4 Dual-Core + ESP32-C6 Wi-Fi 6 Co-Processor).
+A standalone, native Radio UI touch Internet Radio, SD/DLNA Media Player, Moving Weather Clock, and Audio Hub engineered for the **[Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-4.3)** (4.3" 800×480 MIPI-DSI Capacitive Touch Display, ESP32-P4 Dual-Core + ESP32-C6 Wi-Fi 6 Co-Processor).
 
 * **Current Release:** `v6.5` (Build Date: `12 Dec 2026`)
 * **Supported Silicon Revisions:**
@@ -49,9 +49,9 @@ A standalone, native One UI touch Internet Radio, SD/DLNA Media Player, Moving W
 
 ---
 
-## 2. Native One UI Touchscreen System (`modern_ui.hpp` & `graphical.hpp`)
+## 2. Native Radio UI Touchscreen System (`modern_ui.hpp` & `graphical.hpp`)
 
-WebRadio OS v6.5 uses a **100% Native One UI 3D OLED-Black Graphics Engine** (legacy widget registry removed) with offscreen `FB2` double-buffered text/gradient rendering for zero-flicker updates:
+WebRadio OS v6.5 uses a **100% Native Radio UI 3D OLED-Black Graphics Engine** (legacy widget registry removed) with offscreen `FB2` double-buffered text/gradient rendering for zero-flicker updates:
 
 ### Persistent Chrome
 * **Top Status Bar:** Live `HH:MM` clock, formatted date, tappable Open-Meteo temperature + city badge (opens Weather Forecast), live source pill (`LIVE` / `MEDIA` / `PAUSED` / `RADIO`), Bluetooth status badge (opens Bluetooth Hub), and color-coded Wi-Fi signal/SSID indicator (opens Wi-Fi Connection Info modal).

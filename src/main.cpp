@@ -4374,7 +4374,7 @@ void safeRestart(bool saveSettings) {
 // ==================== END OF PART 7A OF 8 ====================
 // ==================== PART 7B OF 8 ====================
 // —————————————————————————————————————————————————————————————————————————————
-// 📌📌📌  C H A N G E   S T A T E  (100% Native One UI)  📌📌📌
+// 📌📌📌  C H A N G E   S T A T E  (100% Native Radio UI)  📌📌📌
 // —————————————————————————————————————————————————————————————————————————————
 
 void changeState(int8_t state, int8_t subState) {
@@ -5254,7 +5254,7 @@ void kcx_bt_memItems(const char* jsonItems)  { webSrv.send("KCX_BT_MEM=", jsonIt
 void kcx_bt_scanItems(const char* jsonItems) { webSrv.send("KCX_BT_SCANNED=", jsonItems); }
 
 // —————————————————————————————————————————————————————————————————————————————
-// 📌📌📌  T O U C H  (100% Native One UI)  📌📌📌
+// 📌📌📌  T O U C H  (100% Native Radio UI)  📌📌📌
 // —————————————————————————————————————————————————————————————————————————————
 
 void tp_pressed(uint16_t x, uint16_t y) {

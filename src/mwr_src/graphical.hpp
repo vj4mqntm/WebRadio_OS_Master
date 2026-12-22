@@ -129,7 +129,7 @@ inline imgSize getImageSize(ps_ptr<char> picturePath) {
 }
 
 inline void get_registered_names() {
-    printfln(s_tag.terminal, "Native One UI active (legacy GUI widget registry removed)");
+    printfln(s_tag.terminal, "Native Radio UI active (legacy GUI widget registry removed)");
 }
 
 // =============================================================================

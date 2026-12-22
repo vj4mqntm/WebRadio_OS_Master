@@ -487,14 +487,14 @@ class ModernUI {
     uint16_t                m_mediaPageStart = 0;
     std::vector<MediaEntry> m_mediaEntries;
 
-    // Native One UI Weather return page
+    // Native Radio UI Weather return page
     bool                  m_bootDrawn      = false;
     volatile bool         m_bootSpinActive = false;
     volatile TaskHandle_t m_bootSpinTask   = nullptr;
     uint8_t               m_bootSpinStep   = 0;
     Page m_returnPage = PAGE_HOME;
 
-    // Native One UI Wi-Fi Scanner & Keyboard state
+    // Native Radio UI Wi-Fi Scanner & Keyboard state
     struct WifiNet {
         std::string ssid;
         int32_t     rssi;
@@ -508,7 +508,7 @@ class ModernUI {
     std::string          m_wifiSelSsid;
     std::string          m_wifiPwd;
 
-    // Native One UI DLNA LAN Browser state
+    // Native Radio UI DLNA LAN Browser state
     struct DlnaCrumb {
         std::string objId;
         std::string title;
@@ -923,7 +923,7 @@ class ModernUI {
 // ==================== END OF PART 1 OF 6 ====================
 // ==================== PART 2 OF 6 ====================
     // =========================================================================
-    // CRISP ONE UI VECTOR ICON DRAWERS
+    // CRISP RADIO UI VECTOR ICON DRAWERS
     // =========================================================================
     void drawIconHome(int16_t cx, int16_t cy, uint16_t col, uint16_t bg) {
         getTFT().fillTriangle(cx, cy - 27, cx - 31, cy - 1, cx + 31, cy - 1, col);
@@ -1375,7 +1375,7 @@ class ModernUI {
         }
     }
     // =========================================================================
-    // PERSISTENT ONE UI VECTOR-ICON BOTTOM NAVIGATION DOCK
+    // PERSISTENT RADIO UI VECTOR-ICON BOTTOM NAVIGATION DOCK
     // =========================================================================
     void drawDockBadgeFrame(
         int16_t cx, int16_t cy, uint16_t discCol,
@@ -1561,7 +1561,7 @@ class ModernUI {
     }
 
     // =========================================================================
-    // PAGE 1 - ONE UI HOME / NOW PLAYING
+    // PAGE 1 - RADIO UI HOME / NOW PLAYING
     // =========================================================================
     void drawFavButtonLocked() {
         if (m_mediaMode) return;
@@ -3192,7 +3192,7 @@ class ModernUI {
 // ==================== END OF PART 3 OF 6 ====================
 // ==================== PART 4 OF 6 ====================
     // =========================================================================
-    // PAGE 5 — CALIBRATED ONE UI VECTOR-ICON SETTINGS HUB (2x4 Tiles)
+    // PAGE 5 — CALIBRATED RADIO UI VECTOR-ICON SETTINGS HUB (2x4 Tiles)
     // =========================================================================
     void drawSubHeaderLocked(const char* backLbl, const char* title, const char* rightLbl, uint16_t rightFill, uint16_t rightBdr, uint16_t rightTxt) {
         getTFT().fillRect(0, 50, 800, 354, C_BG);
@@ -4257,7 +4257,7 @@ class ModernUI {
     }
 
     // =========================================================================
-    // PAGE 13 - NATIVE ONE UI BLUETOOTH AUDIO HUB
+    // PAGE 13 - NATIVE RADIO UI BLUETOOTH AUDIO HUB
     // =========================================================================
     void drawBluetoothPageLocked() {
         const char* backLbl = (m_returnPage == PAGE_HOME) ? "< HOME" : "< SETTINGS";
@@ -4338,7 +4338,7 @@ class ModernUI {
     }
 
     // =========================================================================
-    // PAGE 12 — NATIVE ONE UI WI-FI SCANNER & 3-MODE PASSWORD KEYBOARD
+    // PAGE 12 — NATIVE RADIO UI WI-FI SCANNER & 3-MODE PASSWORD KEYBOARD
     // =========================================================================
     static const char* getWifiKbdRow(uint8_t mode, int r) {
         static constexpr const char* kRows[3][4] = {
@@ -4593,7 +4593,7 @@ class ModernUI {
     }
 
     // =========================================================================
-    // PAGE 14 — NATIVE ONE UI DLNA LAN MEDIA BROWSER
+    // PAGE 14 — NATIVE RADIO UI DLNA LAN MEDIA BROWSER
     // =========================================================================
     void requestDlnaBrowse(int8_t srvIdx, const std::string& objId) {
         m_dlnaSrvIdx            = srvIdx;
