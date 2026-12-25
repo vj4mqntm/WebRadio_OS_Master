@@ -151,5 +151,5 @@ WebRadio OS v6.5 includes a self-verifying Over-The-Air update engine (`githubOt
 
 ### Build Both ESP32-P4 Revisions
 ```powershell
-Set-Location G:\WebRadio_OS_Master
+Set-Location X:\WebRadio_OS_Master
 pio run -e esp32p4 -e esp32p4_es
